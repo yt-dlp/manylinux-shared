@@ -177,8 +177,8 @@ FROM build_cpython AS shared_cpython
 COPY build_scripts/build-openssl-for-shared-cpython.sh /opt/_internal/build_scripts/
 COPY build_scripts/build-shared-cpython.sh /opt/_internal/build_scripts/
 RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    export OPENSSL_ROOT=openssl-3.5.9 && \
-    export OPENSSL_HASH=603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a && \
+    export OPENSSL_ROOT=openssl-3.5.10 && \
+    export OPENSSL_HASH=809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03 && \
     export OPENSSL_DOWNLOAD_URL=https://github.com/openssl/openssl/releases/download/${OPENSSL_ROOT} && \
     /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-openssl-for-shared-cpython.sh
 RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
