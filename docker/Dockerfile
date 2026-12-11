@@ -180,7 +180,6 @@ RUN export OPENSSL_ROOT=openssl-3.5.10 && \
     export OPENSSL_HASH=809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03 && \
     export OPENSSL_DOWNLOAD_URL=https://github.com/openssl/openssl/releases/download/${OPENSSL_ROOT} && \
     manylinux-entrypoint /opt/_internal/build_scripts/build-openssl-for-shared-cpython.sh
-RUN manylinux-entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh thomas@python.org https://accounts.google.com 3.13.18
 RUN manylinux-entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh hugo@python.org https://github.com/login/oauth 3.14.11
 RUN manylinux-entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh hugo@python.org https://github.com/login/oauth 3.15.3
 

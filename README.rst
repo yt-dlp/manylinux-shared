@@ -3,7 +3,7 @@ manylinux-shared
 
 Forked from https://github.com/pypa/manylinux and modified to include ``--enable-shared`` CPython builds for use with PyInstaller.
 
-Only versions 3.13, 3.14 and 3.15 of the CPython shared library are provided in the images.
+Only versions 3.14 and 3.15 of the CPython shared library are provided in the images.
 
 The fork's GitHub Actions workflows are configured to only build and deploy the following images:
 
@@ -24,8 +24,6 @@ Usage of this fork to build any other images is not supported.
 Differences in image content
 ----------------------------
 
-- Shared CPython 3.13 is installed in ``/opt/shared-cpython-3.13`` and is made available as ``py3.13``.
-
 - Shared CPython 3.14 is installed in ``/opt/shared-cpython-3.14`` and is made available as ``py3.14``.
 
 - Shared CPython 3.15 is installed in ``/opt/shared-cpython-3.15`` and is made available as ``py3.15``.
@@ -44,12 +42,6 @@ Published images
 - manylinux_2_35 armv7l image: ``ghcr.io/yt-dlp/manylinux_2_35_armv7l-shared``
 - musllinux_1_2 x86_64 image: ``ghcr.io/yt-dlp/musllinux_1_2_x86_64-shared``
 - musllinux_1_2 aarch64 image: ``ghcr.io/yt-dlp/musllinux_1_2_aarch64-shared``
-
-
-Known issues
-------------
-
-- The shared CPython 3.13 builds provided in the  ``musllinux_1_2`` images are not compiled with ``--enable-optimizations`` or ``--with-lto``
 
 
 manylinux (upstream documentation)
