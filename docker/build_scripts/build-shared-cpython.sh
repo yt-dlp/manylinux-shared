@@ -42,23 +42,10 @@ CONFIGURE_ARGS=(
 	--enable-shared
 	--enable-ipv6
 	--with-ensurepip=no
+	--enable-optimizations
+	--with-computed-gotos
+	--with-lto
 )
-
-# Building CPython 3.13 w/ --enable-optimizations results in test failures on Alpine (musllinux)
-# Failures: test.test_re.ReTests.test_locale_caching & test.test_re.ReTests.test_locale_compiled
-# TODO: Remove conditional when we drop 3.13 images, as this issue is solved by 3.14:
-# https://github.com/python/cpython/issues/131342
-# https://github.com/python/cpython/commit/6146295a5b8e9286ccb8f90818b764c9a0192090
-# https://github.com/python/cpython/issues/90548
-# https://github.com/python/cpython/pull/138348
-# TODO: Make sure these configure args are added to musllinux 3.15
-if [ "${BASE_POLICY}" == "manylinux" ] || [ "${CPYTHON_VERSION:0:5}" == "3.14." ]; then
-	CONFIGURE_ARGS+=(
-		--enable-optimizations
-		--with-computed-gotos
-		--with-lto
-	)
-fi
 
 if [ "${4:-}" == "nogil" ]; then
 	PREFIX="${PREFIX}-nogil"
