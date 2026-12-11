@@ -176,17 +176,13 @@ COPY build_scripts/build-cpython.sh /opt/_internal/build_scripts/
 FROM build_cpython AS shared_cpython
 COPY build_scripts/build-openssl-for-shared-cpython.sh /opt/_internal/build_scripts/
 COPY build_scripts/build-shared-cpython.sh /opt/_internal/build_scripts/
-RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    export OPENSSL_ROOT=openssl-3.5.10 && \
+RUN export OPENSSL_ROOT=openssl-3.5.10 && \
     export OPENSSL_HASH=809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03 && \
     export OPENSSL_DOWNLOAD_URL=https://github.com/openssl/openssl/releases/download/${OPENSSL_ROOT} && \
-    /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-openssl-for-shared-cpython.sh
-RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh thomas@python.org https://accounts.google.com 3.13.18
-RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh hugo@python.org https://github.com/login/oauth 3.14.11
-RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh hugo@python.org https://github.com/login/oauth 3.15.3
+    manylinux-entrypoint /opt/_internal/build_scripts/build-openssl-for-shared-cpython.sh
+RUN manylinux-entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh thomas@python.org https://accounts.google.com 3.13.18
+RUN manylinux-entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh hugo@python.org https://github.com/login/oauth 3.14.11
+RUN manylinux-entrypoint /opt/_internal/build_scripts/build-shared-cpython.sh hugo@python.org https://github.com/login/oauth 3.15.3
 
 FROM build_cpython AS build_cpython39
 ARG MANYLINUX_DISABLE_CLANG_FOR_CPYTHON
